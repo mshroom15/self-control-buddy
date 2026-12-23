@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:id="@+id/txt_lock_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/danger_red"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:text="LOCKED"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/txt_lock_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="Access paused"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/txt_lock_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="This app or device is locked by your accountability partner."
+        android:textColor="#CFCFCF"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/btn_check_unlock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Check unlock status" />
+
+    <Button
+        android:id="@+id/btn_go_home"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Return to home screen"
+        android:textColor="#FFFFFF" />
+
+    <Button
+        android:id="@+id/btn_release_code"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Enter partner release code"
+        android:textColor="#9A9A9A" />
+
+</LinearLayout>

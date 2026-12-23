@@ -1,0 +1,19 @@
+{
+  "name": "self-control-buddy-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted Node.js + SQLite backend and friend controller dashboard for Self-Control Buddy.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

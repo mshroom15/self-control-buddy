@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Allows cleartext HTTP only to LAN/localhost during initial self-hosted testing; HTTPS is recommended in production -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

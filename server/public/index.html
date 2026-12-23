@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Control Buddy — Partner Console</title>
+  <meta name="description" content="Battery-first friend-controlled accountability dashboard for monitoring usage, managing app and website rules, power modes, and remote device locks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Toast container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Auth screen -->
+  <main id="auth-view" class="auth-shell hidden">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">Self-Control Buddy</span>
+          <span class="brand-sub">Partner Control Console</span>
+        </div>
+      </div>
+
+      <h1 id="auth-heading">Sign in</h1>
+      <p id="auth-subtitle" class="muted">Manage paired devices, power modes, app limits, and remote lockouts.</p>
+
+      <form id="auth-form" class="stack-md">
+        <div id="auth-name-group" class="field hidden">
+          <label for="auth-name">Your name</label>
+          <input id="auth-name" type="text" placeholder="e.g. Alex" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" placeholder="partner@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="At least 8 characters" required autocomplete="current-password" />
+        </div>
+        <p id="auth-error" class="form-error hidden"></p>
+        <button id="auth-submit" type="submit" class="btn btn-primary btn-full">Sign in</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Main dashboard shell -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-inline">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-name">Buddy</div>
+            <div class="brand-sub">Partner Console</div>
+          </div>
+        </div>
+        <button id="mobile-menu-close" class="icon-btn mobile-only" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label-row">
+          <span class="sidebar-label">Devices</span>
+          <button id="btn-open-pair" class="text-btn" type="button">+ Pair</button>
+        </div>
+        <div id="device-list" class="device-list"></div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Device sections">
+        <span class="sidebar-label">Control</span>
+        <button class="nav-item active" data-tab="overview" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-tab="apps" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg>
+          Apps &amp; Limits
+        </button>
+        <button class="nav-item" data-tab="websites" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          Websites
+        </button>
+        <button class="nav-item" data-tab="snapshots" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Snapshots
+        </button>
+        <button class="nav-item" data-tab="activity" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+          Activity &amp; Alerts
+          <span id="nav-alert-badge" class="badge-count hidden">0</span>
+        </button>
+        <button class="nav-item" data-tab="settings" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div id="user-name" class="user-name">—</div>
+          <div id="ws-status" class="ws-indicator">Dashboard live</div>
+        </div>
+        <button id="btn-logout" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <!-- Empty state when no devices are paired -->
+      <section id="no-device-state" class="empty-hero hidden">
+        <h1>No devices paired yet</h1>
+        <p class="muted">Generate a one-time pairing code and enter it inside the Self-Control Buddy Android app on your Honor phone or Samsung tablet.</p>
+        <button id="btn-empty-pair" class="btn btn-primary" type="button">Generate pairing code</button>
+      </section>
+
+      <!-- Active device workspace -->
+      <div id="device-workspace" class="workspace hidden">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="mobile-menu-open" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+            <div>
+              <div class="device-title-row">
+                <h1 id="device-title">Device</h1>
+                <span id="device-status-pill" class="status-pill status-eco">Eco Mode</span>
+                <span id="device-lock-pill" class="status-pill status-locked hidden">Locked</span>
+              </div>
+              <div id="device-meta" class="meta-line">—</div>
+            </div>
+          </div>
+
+          <div class="topbar-controls">
+            <div class="power-switch" role="group" aria-label="Power mode">
+              <button id="btn-mode-eco" class="power-btn active" type="button" title="Low-battery passive check-ins">
+                Eco
+              </button>
+              <button id="btn-mode-active" class="power-btn" type="button" title="Live connection with auto-revert timer">
+                Active
+              </button>
+            </div>
+            <button id="btn-quick-snapshot" class="btn btn-secondary" type="button">Snapshot</button>
+            <button id="btn-toggle-lock" class="btn btn-danger" type="button">Lock device</button>
+          </div>
+        </header>
+
+        <!-- Active mode countdown banner -->
+        <div id="active-banner" class="info-banner banner-amber hidden">
+          <div>
+            <strong>Active Mode is running</strong> — live updates and instant commands enabled.
+            <span id="active-countdown" class="mono"></span>
+          </div>
+          <div class="banner-actions">
+            <select id="active-duration-select" class="select-compact" aria-label="Extend Active Mode duration">
+              <option value="10">10 min</option>
+              <option value="15" selected>15 min</option>
+              <option value="30">30 min</option>
+              <option value="60">60 min</option>
+            </select>
+            <button id="btn-extend-active" class="btn btn-sm btn-secondary" type="button">Reset timer</button>
+            <button id="btn-return-eco" class="btn btn-sm btn-ghost" type="button">Switch to Eco</button>
+          </div>
+        </div>
+
+        <div id="tab-overview" class="tab-panel">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Screen Time Today</span>
+              <div id="kpi-screen-time" class="kpi-value">—</div>
+              <span id="kpi-screen-sub" class="kpi-sub">Synced from device</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Active Rules</span>
+              <div id="kpi-rules" class="kpi-value">—</div>
+              <span id="kpi-rules-sub" class="kpi-sub">Apps &amp; domains blocked</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Battery Profile</span>
+              <div id="kpi-battery" class="kpi-value">—</div>
+              <span id="kpi-battery-sub" class="kpi-sub">Eco interval</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Last Foreground</span>
+              <div id="kpi-last-app" class="kpi-value kpi-value-sm">—</div>
+              <span id="kpi-last-app-sub" class="kpi-sub">—</span>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>7-day screen time</h2>
+                <span class="muted small">Daily total</span>
+              </div>
+              <div id="trend-chart" class="trend-chart"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Device health &amp; permissions</h2>
+                <button id="btn-sync-now" class="btn btn-sm btn-secondary" type="button">Request sync</button>
+              </div>
+              <div id="permissions-list" class="permissions-grid"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Top apps today</h2>
+              <span class="muted small">Click Block to stop an app immediately on next sync</span>
+            </div>
+            <div id="top-apps-list" class="usage-list"></div>
+          </section>
+        </div>
+
+        <div id="tab-apps" class="tab-panel hidden">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>App rules &amp; daily limits</h2>
+                <p class="muted small">Cached locally on the device so blocking keeps working even in Eco Mode.</p>
+              </div>
+              <div class="preset-row">
+                <button class="btn btn-sm btn-secondary" data-preset="block-social" type="button">Block Social</button>
+                <button class="btn btn-sm btn-secondary" data-preset="block-video" type="button">Block Video</button>
+                <button class="btn btn-sm btn-ghost" data-preset="unlock-all" type="button">Unlock All</button>
+              </div>
+            </div>
+
+            <form id="app-rule-form" class="inline-form">
+              <input id="app-pkg-input" type="text" placeholder="Package name (e.g. com.instagram.android)" required />
+              <input id="app-label-input" type="text" placeholder="Label (e.g. Instagram)" />
+              <input id="app-limit-input" type="number" min="0" max="1440" placeholder="Limit min (optional)" />
+              <button type="submit" class="btn btn-primary">Block app</button>
+            </form>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>App</th>
+                    <th>Package</th>
+                    <th>Daily limit</th>
+                    <th>Status</th>
+                    <th class="right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="app-rules-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div id="tab-websites" class="tab-panel hidden">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Website &amp; domain blocking</h2>
+                <p class="muted small">Enforced system-wide via lightweight local DNS VPN plus browser URL checks.</p>
+              </div>
+              <div class="preset-row">
+                <button class="btn btn-sm btn-secondary" data-preset="block-social" type="button">+ Social domains</button>
+                <button class="btn btn-sm btn-secondary" data-preset="block-video" type="button">+ Video domains</button>
+              </div>
+            </div>
+
+            <form id="domain-rule-form" class="inline-form">
+              <input id="domain-input" type="text" placeholder="Domain (e.g. reddit.com or https://x.com)" required />
+              <button type="submit" class="btn btn-primary">Block domain</button>
+            </form>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    <th>Status</th>
+                    <th class="right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="domain-rules-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div id="tab-snapshots" class="tab-panel hidden">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>On-demand screen snapshots</h2>
+                <p class="muted small">Zero idle battery cost. Captured via Android Accessibility only when requested.</p>
+              </div>
+              <button id="btn-take-snapshot" class="btn btn-primary" type="button">Request snapshot</button>
+            </div>
+            <div id="snapshots-grid" class="snapshots-grid"></div>
+          </section>
+        </div>
+
+        <div id="tab-activity" class="tab-panel hidden">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Tamper &amp; battery alerts</h2>
+              <button id="btn-refresh-alerts" class="btn btn-sm btn-secondary" type="button">Refresh</button>
+            </div>
+            <div id="alerts-list" class="stack-sm"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Activity &amp; web history</h2>
+              <select id="history-filter" class="select-compact" aria-label="Filter history events">
+                <option value="">All events</option>
+                <option value="app">Apps</option>
+                <option value="web">Websites</option>
+                <option value="block">Blocked attempts</option>
+              </select>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+        </div>
+
+        <div id="tab-settings" class="tab-panel hidden">
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Device &amp; Eco battery settings</h2>
+              </div>
+              <form id="device-settings-form" class="stack-md">
+                <div class="field">
+                  <label for="setting-name">Device name</label>
+                  <input id="setting-name" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="setting-eco-interval">Eco Mode check-in interval</label>
+                  <select id="setting-eco-interval">
+                    <option value="15">Every 15 minutes (higher responsiveness)</option>
+                    <option value="30">Every 30 minutes</option>
+                    <option value="45">Every 45 minutes (balanced)</option>
+                    <option value="60">Every 60 minutes (low battery)</option>
+                    <option value="90">Every 90 minutes</option>
+                    <option value="120">Every 2 hours (ultra low battery)</option>
+                  </select>
+                </div>
+                <label class="checkbox-row">
+                  <input id="setting-wifi-only" type="checkbox" />
+                  <span>Only run scheduled Eco batch uploads on Wi-Fi</span>
+                </label>
+                <button type="submit" class="btn btn-primary">Save settings</button>
+              </form>
+            </section>
+
+            <section class="panel stack-md">
+              <div>
+                <h2>Push wake-up &amp; recovery</h2>
+                <p id="fcm-status-text" class="muted small"></p>
+              </div>
+              <div class="divider"></div>
+              <div>
+                <h3>One-time emergency release code</h3>
+                <p class="muted small">Generate a single-use code so your friend can safely unlock or uninstall the Android agent if needed.</p>
+                <button id="btn-gen-release" class="btn btn-secondary" type="button">Generate release code</button>
+                <div id="release-code-box" class="code-display hidden"></div>
+              </div>
+              <div class="divider"></div>
+              <div>
+                <h3>Remove device</h3>
+                <p class="muted small">Deletes usage history, snapshots, and rules for this device from the server.</p>
+                <button id="btn-delete-device" class="btn btn-danger-outline" type="button">Remove device</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Pairing modal -->
+  <div id="pair-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pair-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="pair-modal-title">Pair a device</h2>
+        <button class="icon-btn" data-close-modal="pair-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="pair-form" class="stack-md">
+        <div class="field">
+          <label for="pair-device-name">Device label</label>
+          <input id="pair-device-name" type="text" placeholder="e.g. Honor Phone or Samsung Tablet" required />
+        </div>
+        <div class="field">
+          <label for="pair-platform">Platform</label>
+          <select id="pair-platform">
+            <option value="android">Android (Honor / Samsung)</option>
+            <option value="macos">macOS (Phase 2)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create pairing code</button>
+      </form>
+      <div id="pair-result" class="pair-result hidden">
+        <span class="muted small">Enter this code in the device app (expires in 15 min):</span>
+        <div id="pair-code-display" class="code-display mono"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lock device modal -->
+  <div id="lock-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lock-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="lock-modal-title">Lock device remotely</h2>
+        <button class="icon-btn" data-close-modal="lock-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="lock-form" class="stack-md">
+        <p class="muted small">Immediately displays a full-screen lockout overlay and locks the screen (if Device Admin/Owner is enabled). Stays locked until you unlock it here.</p>
+        <div class="field">
+          <label for="lock-message-input">Message shown on device</label>
+          <input id="lock-message-input" type="text" value="Device locked by your accountability partner. Message me to unlock." maxlength="200" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="lock-modal">Cancel</button>
+          <button type="submit" class="btn btn-danger">Lock now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Snapshot lightbox -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <div class="modal-header">
+        <span id="lightbox-caption" class="muted small">Snapshot</span>
+        <button class="icon-btn" data-close-modal="lightbox-modal" aria-label="Close">✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Captured device screen snapshot" />
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

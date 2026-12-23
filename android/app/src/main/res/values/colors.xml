@@ -1,0 +1,13 @@
+<resources>
+    <color name="bg_alabaster">#F6F5F2</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="border_warm">#E5E2DC</color>
+    <color name="ink">#171716</color>
+    <color name="ink_secondary">#5C5A55</color>
+    <color name="eco_green">#1C6B4D</color>
+    <color name="eco_bg">#E9F4EF</color>
+    <color name="active_amber">#9A5B13</color>
+    <color name="danger_red">#B42318</color>
+    <color name="danger_bg">#FDECEC</color>
+    <color name="accent_charcoal">#1F2937</color>
+</resources>

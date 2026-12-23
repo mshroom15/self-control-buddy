@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Self-Control Buddy</string>
+    <string name="accessibility_service_desc">Monitors active apps and browser URLs to enforce rules set by your accountability partner and supports on-demand screen snapshots with zero idle battery drain.</string>
+    <string name="device_admin_desc">Allows your accountability partner to remotely lock the screen and helps protect the app from accidental removal.</string>
+</resources>
