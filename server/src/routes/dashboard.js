@@ -432,23 +432,36 @@ function createDashboardRouter(hub) {
     const now = nowMs();
     const preset = req.params.preset;
 
+    const isMac = device.platform === 'macos';
     const presets = {
       'block-social': {
-        apps: [
-          ['com.instagram.android', 'Instagram'],
-          ['com.zhiliaoapp.musically', 'TikTok'],
-          ['com.twitter.android', 'X / Twitter'],
-          ['com.reddit.frontpage', 'Reddit'],
-          ['com.facebook.katana', 'Facebook'],
-        ],
+        apps: isMac
+          ? [
+              ['com.hnc.Discord', 'Discord'],
+              ['net.whatsapp.WhatsApp', 'WhatsApp'],
+              ['ru.keepcoder.Telegram', 'Telegram'],
+            ]
+          : [
+              ['com.instagram.android', 'Instagram'],
+              ['com.zhiliaoapp.musically', 'TikTok'],
+              ['com.twitter.android', 'X / Twitter'],
+              ['com.reddit.frontpage', 'Reddit'],
+              ['com.facebook.katana', 'Facebook'],
+            ],
         domains: ['instagram.com', 'tiktok.com', 'x.com', 'twitter.com', 'reddit.com', 'facebook.com'],
       },
       'block-video': {
-        apps: [
-          ['com.google.android.youtube', 'YouTube'],
-          ['com.netflix.mediaclient', 'Netflix'],
-          ['tv.twitch.android.app', 'Twitch'],
-        ],
+        apps: isMac
+          ? [
+              ['com.apple.TV', 'Apple TV'],
+              ['com.spotify.client', 'Spotify'],
+              ['com.netflix.Netflix', 'Netflix'],
+            ]
+          : [
+              ['com.google.android.youtube', 'YouTube'],
+              ['com.netflix.mediaclient', 'Netflix'],
+              ['tv.twitch.android.app', 'Twitch'],
+            ],
         domains: ['youtube.com', 'netflix.com', 'twitch.tv'],
       },
     };

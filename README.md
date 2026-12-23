@@ -24,9 +24,11 @@ self-control-buddy/
 │   ├── src/         # REST API, auth, WebSocket hub, optional FCM v1 sender
 │   └── public/      # Zero-build HTML/CSS/JS dashboard for friend's MacBook
 ├── android/         # Native Kotlin Android Agent (Honor & Samsung)
+├── macos/           # Native Swift macOS Agent (M4 Mac — LaunchDaemon + GUI helper)
 └── docs/
     ├── ANDROID_SETUP.md   # Building, Honor/Samsung settings, Device Owner, FCM
-    └── MACOS_PLAN.md      # Phase 2 architecture for M4 Mac
+    ├── MACOS_SETUP.md     # Building, installing, permissions & anti-bypass on M4 Mac
+    └── MACOS_PLAN.md      # Architecture notes for macOS agent
 ```
 
 ## Quick Start (Backend + Partner Dashboard)
@@ -45,9 +47,9 @@ Open `http://localhost:4310` in a browser:
 - On a fresh database, you'll be prompted to create the **partner controller account**.
 - If you ran `npm run seed`, demo credentials are `partner@example.com` / `buddy-demo-123`.
 
-> **Sharing over the internet with your friend:** Put the server behind HTTPS using a free reverse proxy or tunnel (e.g., Tailscale, Cloudflare Tunnel, or Caddy on a cheap VPS) and update the Server URL inside the Android app.
+> **Sharing over the internet with your friend:** Put the server behind HTTPS using a free reverse proxy or tunnel (e.g., Tailscale, Cloudflare Tunnel, or Caddy on a cheap VPS) and update the Server URL inside the Android and macOS agents.
 
-## Next Steps
+## Setup Guides
 
-- Android setup & sideloading: [docs/ANDROID_SETUP.md](docs/ANDROID_SETUP.md)
-- Phase 2 M4 Mac agent plan: [docs/MACOS_PLAN.md](docs/MACOS_PLAN.md)
+- Android (Honor Phone & Samsung Tablet): [docs/ANDROID_SETUP.md](docs/ANDROID_SETUP.md)
+- macOS (M4 Mac — Phase 2): [docs/MACOS_SETUP.md](docs/MACOS_SETUP.md)

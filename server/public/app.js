@@ -368,16 +368,32 @@ function renderOverview() {
     })
     .join('');
 
-  // Permissions checklist
+  // Permissions checklist (platform-aware for Android vs macOS)
+  const isMac = d.platform === 'macos';
   const perms = d.permissions || {};
-  const permItems = [
-    ['Usage Access', perms.usageAccess],
-    ['Accessibility', perms.accessibility],
-    ['Lock Overlay', perms.overlay],
-    ['DNS VPN Filter', perms.vpn],
-    ['Battery Exempt', perms.batteryExempt],
-    ['Device Admin / Owner', perms.deviceOwner || perms.deviceAdmin],
-  ];
+  const permItems = isMac
+    ? [
+        ['Hosts Guard (/etc/hosts)', perms.hostsGuard],
+        ['Root LaunchDaemon', perms.launchDaemon],
+        ['GUI Session Agent', perms.sessionAgent],
+        ['Screen Recording', perms.screenRecording],
+        ['Browser Automation', perms.automationOk],
+        ['Standard Account Guard', perms.standardAccount],
+      ]
+    : [
+        ['Usage Access', perms.usageAccess],
+        ['Accessibility', perms.accessibility],
+        ['Lock Overlay', perms.overlay],
+        ['DNS VPN Filter', perms.vpn],
+        ['Battery Exempt', perms.batteryExempt],
+        ['Device Admin / Owner', perms.deviceOwner || perms.deviceAdmin],
+      ];
+  const pkgInput = $('#app-pkg-input');
+  if (pkgInput) {
+    pkgInput.placeholder = isMac
+      ? 'Bundle ID (e.g. com.hnc.Discord)'
+      : 'Package name (e.g. com.instagram.android)';
+  }
   $('#permissions-list').innerHTML = permItems
     .map(([label, ok]) => {
       const statusHtml = ok
